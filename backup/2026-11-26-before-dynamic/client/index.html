@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ESL Quote Maker – ElitBuzz Technologies</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="main.css">
+</head>
+<body>
+
+<div id="screen-ui">
+
+  <!-- ══ HEADER ══ -->
+  <header class="app-header">
+    <div class="hdr-brand">
+      <div class="hdr-logo">ESL</div>
+      <div class="hdr-text">
+        <div class="hdr-title">Emirates Safety Laboratory</div>
+        <div class="hdr-sub">Certification Quoting System &nbsp;·&nbsp; ElitBuzz Technologies DMCC</div>
+      </div>
+    </div>
+    <nav class="hdr-nav">
+      <button class="nav-btn" id="nav-dashboard" onclick="ESLQ.showView('dashboard')">
+        <i class="fas fa-home"></i> Dashboard
+      </button>
+      <button class="nav-btn" id="nav-products" onclick="ESLQ.showView('products')">
+        <i class="fas fa-th-list"></i> Products
+      </button>
+      <button class="nav-btn nav-primary" onclick="ESLQ.newQuote()">
+        <i class="fas fa-plus"></i> New Quote
+      </button>
+    </nav>
+  </header>
+
+  <!-- ══ DASHBOARD VIEW ══ -->
+  <div id="view-dashboard" class="view-panel">
+    <div class="page-hdr">
+      <div>
+        <h2>Dashboard</h2>
+        <p class="page-sub">ESL Certification Quotes – May 2026 Price List</p>
+      </div>
+      <button class="btn-primary" onclick="ESLQ.newQuote()">
+        <i class="fas fa-plus"></i> New Quote
+      </button>
+    </div>
+    <div id="store-warning" class="store-warning" style="display:none">
+      <i class="fas fa-triangle-exclamation"></i>
+      <span><strong>Not saving.</strong> The quote API isn't reachable, so this is demo data held in
+      memory only — anything you create will be lost on refresh. Deploy the Catalyst function and
+      create the <code>Quotes</code> table in the Data Store to persist quotes.</span>
+    </div>
+
+    <div id="dash-stats" class="stats-row"></div>
+    <div class="card">
+      <div class="card-hdr">
+        <h3><i class="fas fa-file-invoice"></i> All Quotes</h3>
+        <input type="text" class="search-input" id="quote-search"
+          placeholder="Search by quote number or account..."
+          oninput="ESLQ.filterQuotes(this.value)">
+      </div>
+      <div id="quotes-wrap"></div>
+    </div>
+  </div>
+
+  <!-- ══ BUILDER VIEW ══ -->
+  <div id="view-builder" class="view-panel" style="display:none">
+    <div class="page-hdr">
+      <div style="display:flex;align-items:center;gap:12px">
+        <button class="btn-back" onclick="ESLQ.showView('dashboard')" title="Back to Dashboard">
+          <i class="fas fa-arrow-left"></i>
+        </button>
+        <div>
+          <h2 id="builder-heading">New Quote</h2>
+          <p class="page-sub" id="builder-sub">Fill in the details below</p>
+        </div>
+      </div>
+      <div class="btn-group">
+        <button class="btn-secondary" onclick="ESLQ.saveQuote('Draft')">
+          <i class="fas fa-save"></i> Save Draft
+        </button>
+        <button class="btn-primary" onclick="ESLQ.saveQuote('Sent')">
+          <i class="fas fa-paper-plane"></i> Send Quote
+        </button>
+        <button class="btn-outline" onclick="ESLQ.showPreview()">
+          <i class="fas fa-eye"></i> Preview
+        </button>
+        <button class="btn-outline" onclick="ESLQ.showPrint()">
+          <i class="fas fa-print"></i> PDF / Print
+        </button>
+        <button class="btn-demo" onclick="ESLQ.loadDemo()">
+          <i class="fas fa-magic"></i> Load Demo
+        </button>
+      </div>
+    </div>
+
+    <div class="builder-body">
+
+      <!-- § 1 CLIENT INFORMATION -->
+      <section class="card">
+        <div class="card-hdr">
+          <h3><i class="fas fa-building"></i> Client Information</h3>
+        </div>
+        <div class="form-grid">
+          <div class="fg fg-2">
+            <label>Company / Account Name <span class="req">*</span></label>
+            <input type="text" id="f-accountName" placeholder="e.g. ABC Company LLC">
+          </div>
+          <div class="fg fg-2">
+            <label>Account Address</label>
+            <input type="text" id="f-accountAddress" placeholder="e.g. Warsan 3, Dubai, UAE">
+          </div>
+          <div class="fg">
+            <label>Contact Name <span class="req">*</span></label>
+            <input type="text" id="f-contactName" placeholder="e.g. Mr. Nithin">
+          </div>
+          <div class="fg">
+            <label>Role / Title</label>
+            <input type="text" id="f-contactRole" placeholder="e.g. QA/QC Engineer">
+          </div>
+          <div class="fg">
+            <label>Phone</label>
+            <input type="tel" id="f-contactPhone" placeholder="+971 XX XXX XXXX">
+          </div>
+          <div class="fg">
+            <label>Email</label>
+            <input type="email" id="f-contactEmail" placeholder="contact@company.ae">
+          </div>
+        </div>
+      </section>
+
+      <!-- § 2 QUOTE DETAILS -->
+      <section class="card">
+        <div class="card-hdr">
+          <h3><i class="fas fa-file-invoice"></i> Quote Details</h3>
+        </div>
+        <div class="form-grid">
+          <div class="fg">
+            <label>Quote Number</label>
+            <input type="text" id="f-quoteNumber" class="mono" readonly>
+          </div>
+          <div class="fg">
+            <label>Revision</label>
+            <select id="f-revision" onchange="ESLQ.updateRevision()">
+              <option value="0">R0 – Initial</option>
+              <option value="1">R1 – First Revision</option>
+              <option value="2">R2 – Second Revision</option>
+              <option value="3">R3 – Third Revision</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label>Quote Date</label>
+            <input type="date" id="f-quoteDate" onchange="ESLQ.setExpiry()">
+          </div>
+          <div class="fg">
+            <label>Valid Until <span class="badge-auto">Auto 60 days</span></label>
+            <input type="date" id="f-expiryDate" class="readonly-field" readonly>
+          </div>
+          <div class="fg fg-2">
+            <label>Subject / Scope of Work</label>
+            <input type="text" id="f-subject"
+              placeholder="e.g. Quotation for Certification of Interconnected Wireless Smoke and Heat Alarm Devices">
+          </div>
+          <div class="fg fg-2">
+            <label>Certification Standard(s)</label>
+            <input type="text" id="f-certStandard"
+              placeholder="e.g. EN 14604:2005, EN 54-3:2001, BS 5839-6:2019">
+          </div>
+          <div class="fg">
+            <label>Device / Product Type</label>
+            <input type="text" id="f-deviceType"
+              placeholder="e.g. Smoke Alarm Device – Velox-WS365L">
+          </div>
+          <div class="fg">
+            <label>Certification Scheme</label>
+            <input type="text" id="f-certScheme" placeholder="e.g. CS-GCC Type 5">
+          </div>
+          <div class="fg fg-2">
+            <label>Factory Locations</label>
+            <div class="check-row" id="factory-locations">
+              <label class="check-lbl"><input type="checkbox" value="UAE"> UAE</label>
+              <label class="check-lbl"><input type="checkbox" value="India"> India</label>
+              <label class="check-lbl"><input type="checkbox" value="Germany"> Germany</label>
+              <label class="check-lbl"><input type="checkbox" value="China"> China</label>
+              <label class="check-lbl"><input type="checkbox" value="Finland"> Finland</label>
+              <label class="check-lbl"><input type="checkbox" value="Other"> Other</label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- § 3 SERVICE LINE ITEMS -->
+      <section class="card">
+        <div class="card-hdr">
+          <h3><i class="fas fa-list-ol"></i> Service Line Items</h3>
+          <div class="btn-group">
+            <button class="btn-secondary" onclick="ESLQ.addSection()">
+              <i class="fas fa-folder-plus"></i> Add Section
+            </button>
+          </div>
+        </div>
+        <div class="hierarchy-hint">
+          <i class="fas fa-sitemap"></i>
+          <span><strong>Section</strong> (grouping) → <strong>Product</strong> (description the client sees)
+          → <strong>Sub items</strong> (internal ESL codes). A product's price is always the sum of its sub items.</span>
+        </div>
+        <div id="line-items-section">
+          <!-- Rendered by JS renderSections() -->
+        </div>
+      </section>
+
+      <!-- § 4 INCENTIVE + TOTALS -->
+      <div class="two-col">
+        <section class="card" style="margin-bottom:0">
+          <div class="card-hdr">
+            <h3><i class="fas fa-percentage"></i> Incentive Discount</h3>
+          </div>
+          <div class="form-grid">
+            <div class="fg fg-2">
+              <label>Incentive Type</label>
+              <select id="f-incentiveType" onchange="ESLQ.onIncentiveChange()">
+                <option value="None">None</option>
+                <option value="New Customer Incentive">New Customer Incentive</option>
+                <option value="Customer Loyalty Incentive">Customer Loyalty Incentive</option>
+              </select>
+            </div>
+            <div class="fg" id="incentive-pct-group" style="display:none">
+              <label>Incentive %</label>
+              <input type="number" id="f-incentivePct" value="10" min="0" max="100" step="0.5"
+                oninput="ESLQ.calculateTotals()">
+            </div>
+            <div class="fg" id="incentive-calc-group" style="display:none">
+              <label>Calculated Discount</label>
+              <div id="incentive-calc-val" class="calc-preview negative">AED 0.00</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card totals-card" style="margin-bottom:0">
+          <div class="card-hdr">
+            <h3><i class="fas fa-calculator"></i> Totals</h3>
+          </div>
+          <div class="totals-body">
+            <div class="tot-row">
+              <span>Subtotal</span>
+              <span id="t-subtotal">AED 0.00</span>
+            </div>
+            <div class="tot-row neg-row" id="t-incentive-row" style="display:none">
+              <span id="t-incentive-label">Incentive Discount</span>
+              <span id="t-incentive" class="negative">− AED 0.00</span>
+            </div>
+            <div class="tot-row vat-row">
+              <span>
+                VAT 5%
+                <label class="toggle" title="Toggle VAT">
+                  <input type="checkbox" id="f-vatToggle" onchange="ESLQ.calculateTotals()">
+                  <span class="toggle-track"></span>
+                </label>
+              </span>
+              <span id="t-vat">AED 0.00</span>
+            </div>
+            <div class="tot-row grand-row">
+              <span>GRAND TOTAL</span>
+              <span id="t-grand">AED 0.00</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- § 5 ADDITIONAL INFO -->
+      <section class="card" style="margin-top:20px">
+        <div class="card-hdr">
+          <h3><i class="fas fa-clipboard-list"></i> Additional Information</h3>
+        </div>
+        <div class="form-grid">
+          <div class="fg">
+            <label>Annual Supervision Fee (AED)</label>
+            <input type="number" id="f-annualFee" placeholder="0" min="0" step="50">
+          </div>
+          <div class="fg">
+            <label>ESL Prepared By</label>
+            <input type="text" id="f-preparedBy" placeholder="Staff Name & Title">
+          </div>
+          <div class="fg">
+            <label>ESL Reviewed By</label>
+            <input type="text" id="f-reviewedBy" placeholder="Certification Manager Name">
+          </div>
+          <div class="fg"></div>
+          <div class="fg fg-2">
+            <label>Notes / Special Conditions <span class="optional">(optional)</span></label>
+            <textarea id="f-notes" rows="3"
+              placeholder="e.g. Remote controller will not be certified individually...&#10;Any additional notes, exclusions, or client-specific conditions."></textarea>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /builder-body -->
+  </div><!-- /view-builder -->
+
+  <!-- ══ PRODUCTS VIEW ══ -->
+  <div id="view-products" class="view-panel" style="display:none">
+    <div class="page-hdr">
+      <div>
+        <h2><i class="fas fa-boxes"></i> Sub Item Catalog</h2>
+        <p class="page-sub" id="catalog-sub"></p>
+      </div>
+      <input type="text" class="search-input" id="prod-search"
+        placeholder="Search by code or sub item name..."
+        oninput="ESLQ.filterProducts(this.value)" style="width:300px">
+    </div>
+    <div id="products-by-cat"></div>
+  </div>
+
+</div><!-- /screen-ui -->
+
+<!-- ══ PREVIEW BAR (shown only while previewing the document) ══ -->
+<div id="preview-bar" style="display:none">
+  <span><i class="fas fa-file-pdf"></i> Quotation preview — this is exactly what prints</span>
+  <div class="btn-group">
+    <button class="btn-primary" onclick="ESLQ.showPrint()">
+      <i class="fas fa-print"></i> Print / Save as PDF
+    </button>
+    <button class="btn-secondary" onclick="ESLQ.closePreview()">
+      <i class="fas fa-arrow-left"></i> Back to editor
+    </button>
+  </div>
+</div>
+
+<!-- ══ PRINT ZONE (hidden on screen; shown in preview and on print) ══ -->
+<div id="print-zone"></div>
+
+<!-- ══ MAIN PRODUCT MODAL (description for quotation) ══ -->
+<div id="desc-modal" class="modal-bg" style="display:none" onclick="ESLQ.closeBg(event,'desc-modal')">
+  <div class="modal-box">
+    <div class="modal-hdr">
+      <h3><i class="fas fa-box"></i> Add Product — Description for Quotation</h3>
+      <button class="modal-close-btn" onclick="ESLQ.closeDescModal()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-group-row">
+      <label><i class="fas fa-folder"></i> Section:</label>
+      <span id="desc-target" class="modal-target"></span>
+    </div>
+    <div class="modal-search-wrap">
+      <input type="text" id="desc-input" class="modal-search-input"
+        placeholder="Search the standard descriptions…"
+        oninput="ESLQ.descFilter(this.value)">
+    </div>
+    <div id="desc-list" class="modal-list"></div>
+  </div>
+</div>
+
+<!-- ══ PRICE ITEM MODAL (sub-items of a main product) ══ -->
+<div id="product-modal" class="modal-bg" style="display:none" onclick="ESLQ.closeBg(event,'product-modal')">
+  <div class="modal-box">
+    <div class="modal-hdr">
+      <h3><i class="fas fa-search"></i> Add Sub Item</h3>
+      <button class="modal-close-btn" onclick="ESLQ.closeModal()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-group-row">
+      <label><i class="fas fa-box"></i> Sub item for:</label>
+      <span id="modal-target" class="modal-target"></span>
+    </div>
+    <div class="modal-search-wrap">
+      <input type="text" id="modal-input" class="modal-search-input"
+        placeholder="Type ESL code number or sub item name..."
+        oninput="ESLQ.modalFilter(this.value)">
+    </div>
+    <div id="modal-list" class="modal-list"></div>
+  </div>
+</div>
+
+<!-- ══ ADD SECTION PANEL (inline, no browser prompt) ══ -->
+<div id="add-section-panel" class="modal-bg" style="display:none" onclick="ESLQ.closeBg(event,'add-section-panel')">
+  <div class="modal-box" style="width:480px;display:block;padding:28px 28px 24px">
+    <h3 style="margin-bottom:6px;color:var(--primary);font-size:16px"><i class="fas fa-folder-plus" style="color:var(--accent)"></i> New Section</h3>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:18px">
+      A section is the grouping category for the products below it. It carries no price of its own —
+      its total is the sum of its products.
+    </p>
+    <label style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.4px">Grouping category</label>
+    <input id="add-section-input" class="modal-search-input" list="section-presets"
+      placeholder="e.g. Sampling, Factory Audit, Fingerprinting…"
+      style="width:100%;margin-top:6px;margin-bottom:18px">
+    <!-- Options rendered from SECTION_PRESETS by ESLQ.addSection() -->
+    <datalist id="section-presets"></datalist>
+    <div style="display:flex;gap:10px">
+      <button class="btn-primary" onclick="ESLQ.confirmAddSection()">
+        <i class="fas fa-plus"></i> Add Section
+      </button>
+      <button class="btn-secondary" onclick="ESLQ.closeAddSection()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CONFIRM DELETE MODAL ══ -->
+<div id="confirm-modal" class="modal-bg" style="display:none">
+  <div class="modal-box confirm-box">
+    <h3><i class="fas fa-exclamation-triangle"></i> Delete Quote?</h3>
+    <p id="confirm-detail" style="font-weight:600;color:var(--text);margin-bottom:6px"></p>
+    <p>This action cannot be undone.</p>
+    <div class="confirm-btns">
+      <button class="btn-danger" id="confirm-yes">Yes, Delete</button>
+      <button class="btn-secondary" onclick="ESLQ.closeConfirm()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script src="main.js"></script>
+</body>
+</html>

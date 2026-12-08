@@ -1,0 +1,11 @@
+﻿group_code,name,position
+G01,Tech study,0
+G02,Sampling,1
+G03,Verification,2
+G04,Factory Audit,3
+G05,Workshop Audit,4
+G06,UAE COC,5
+G07,DXB COC,6
+G08,Fingerprinting,7
+G09,Right to use,8
+G10,Addition,9

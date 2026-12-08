@@ -1,0 +1,15 @@
+﻿master_item_code,group_code,name,position
+M001,G01,Technical document study – Assessment of test results and manufacturing control conditions,0
+M002,G02,In-person Sampling in one factory located in UAE (assumed 1-day activity),0
+M003,G02,In-person Sampling in one factory located in India (assumed 1-day activity),1
+M004,G02,In-person Sampling in one factory located in Germany (assumed 2-day activity),2
+M005,G03,Verification of historical sample information,0
+M006,G04,In-person Factory Audit in one factory located in China (factory does not operate an ISO 9001-certified quality system),0
+M007,G04,In-person Factory Audit in one factory located in India (factory does not operate an ISO 9001-certified quality system),1
+M008,G04,In-person Factory Audit in one factory located in Germany (factory does not operate an ISO 9001-certified quality system),2
+M009,G05,In-person Workshop Audit in one location in UAE (assumed 1-day activity),0
+M010,G06,Preparation of three UAE CoCs for product licensing by Civil Defence,0
+M011,G07,Preparation of DXB-CoC for product licensing by Dubai Civil Defence,0
+M012,G08,Fingerprinting (FTIR analysis),0
+M013,G09,Right to use the ESL Certification Mark for the entire certificate validity,0
+M014,G10,"Box for adding additional comments, notes in the field",0

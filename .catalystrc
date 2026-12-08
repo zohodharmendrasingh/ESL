@@ -1,0 +1,30 @@
+{
+  "defaults": {
+    "project": 1,
+    "env": 1
+  },
+  "actives": {
+    "project": 1,
+    "env": 1
+  },
+  "projects": [
+    {
+      "idx": 1,
+      "id": "169000000009026",
+      "name": "Quote-Maker",
+      "domain": {
+        "id": "180000240418",
+        "name": "quote-maker-170000533879.development"
+      },
+      "timezone": "Asia/Dubai",
+      "env": [
+        {
+          "idx": 1,
+          "id": "170000533879",
+          "name": "Development",
+          "type": 3
+        }
+      ]
+    }
+  ]
+}

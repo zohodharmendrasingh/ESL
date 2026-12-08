@@ -1,0 +1,35 @@
+﻿master_item_code,code,name,category,unit,qty,unit_rate,show_on_pdf,is_external,position
+M001,1,Technical document study (for first standard – Cat A),Certification,per certificate,1,1550,true,false,0
+M001,92,"Technical document study (for second standard – Cat A, reduced)",Certification,per standard,1,155,true,false,1
+M001,@cost,Increase by 10% on second-standard document study,At cost,,1,15.5,true,false,2
+M001,587,Extra hours for studying the documents (4 hours),Hourly Rate,per hour,4,150,true,false,3
+M002,225,Sampling Processes – regular (not more than 6 working hours),Audit & Sampling,per sample,1,1160,false,false,0
+M002,587,Extra hours for sampling (1 hour),Hourly Rate,per hour,1,150,false,false,1
+M002,256,Supplementary fee – additional charges for audits carried out in-country,Audit & Sampling,per trip,1,800,false,false,2
+M002,@cost,Cost of petrol (estimated) – 150 km × 1.53 AED/km,At cost,,150,1.53,false,false,3
+M003,226,Sampling Processes – advanced (not more than 8 working hours),Audit & Sampling,per sample,1,1630,true,false,0
+M003,256,Supplementary fee – additional charges for audits carried out overseas,Audit & Sampling,per trip,1,800,true,false,1
+M004,225,Sampling Processes – regular (not more than 6 working hours),Audit & Sampling,per sample,1,1160,true,false,0
+M004,587,Extra sampling day (8 hours),Hourly Rate,per hour,8,150,true,false,1
+M004,255,Supplementary fee – additional charges for audits carried out overseas,Audit & Sampling,per trip,1,550,true,false,2
+M005,227,"Verification of the test reports no XXX, YYY, ZZZ from AAA laboratory",Audit & Sampling,per verification,1,260,true,false,0
+M005,227,"Verification of the test reports no TTT, WWW, PPP from BBB laboratory",Audit & Sampling,per verification,1,260,true,false,1
+M006,244,"Audit, Category A (up to 5 product types and one technical area)",Audit & Sampling,per factory,1,1950,true,false,0
+M006,255,Supplementary fee – additional charges for audits carried out overseas,Audit & Sampling,per trip,1,550,true,false,1
+M006,256,Supplementary fee – additional charges for audits carried out overseas,Audit & Sampling,per trip,1,800,true,false,2
+M006,@cost,Cost of petrol (estimated) – 150 km × 1.53 AED/km,At cost,,150,1.53,true,false,3
+M007,244,"Audit, Category A (up to 5 product types and one technical area)",Audit & Sampling,per factory,1,1950,true,false,0
+M007,255,Supplementary fee – additional charges for audits carried out overseas,Audit & Sampling,per trip,1,550,true,false,1
+M007,256,Supplementary fee – additional charges for audits carried out overseas,Audit & Sampling,per trip,1,800,true,false,2
+M008,245,"Audit, Category B (up to 10 product types and one technical area)",Audit & Sampling,per factory,1,2550,true,false,0
+M008,255,Supplementary fee – additional charges for audits carried out overseas,Audit & Sampling,per trip,1,550,true,false,1
+M008,256,Supplementary fee – additional charges for audits carried out overseas,Audit & Sampling,per trip,1,800,true,false,2
+M009,244,"Audit, Category A (up to 5 product types and one technical area)",Audit & Sampling,per factory,1,1950,true,false,0
+M009,@cost,Cost of petrol (estimated) – 220 km × 1.53 AED/km,At cost,,220,1.53,true,false,1
+M010,30,Preparation of three UAE CoCs,Certification,per COC,3,470,true,false,0
+M011,@cost,"Preparation of one DXB-CoC – service provided with UAE CoC, hence not charged",At cost,,0,800,true,false,0
+M012,@cost,Fingerprinting of the sample (external lab),At cost,,1,700,true,false,0
+M012,@cost,ESL mark-up (10%),At cost,,1,70,true,false,1
+M012,@cost,Estimated shipment charges to the lab,At cost,,1,260,true,false,2
+M013,37,Right to use ESL certification mark for entire certificate validity,Certification,per cycle,1,720,true,false,0
+M014,@cost,Adjustment (for rounding of the value up or down),At cost,,1,17.1,true,false,0

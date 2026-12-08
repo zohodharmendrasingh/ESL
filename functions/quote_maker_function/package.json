@@ -1,0 +1,9 @@
+{
+	"name": "quote_maker_function",
+	"version": "1.0.0",
+	"main": "index.js",
+	"author": "dharmendra@msoftdynamic.com",
+	"dependencies": {
+		"zcatalyst-sdk-node": "latest"
+	}
+}

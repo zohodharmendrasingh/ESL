@@ -1,0 +1,12 @@
+{
+  "functions": {
+    "targets": [
+      "quote_maker_function"
+    ],
+    "ignore": [],
+    "source": "functions"
+  },
+  "client": {
+    "source": "client"
+  }
+}
